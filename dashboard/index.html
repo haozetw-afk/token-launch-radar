@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Launch Radar — protocols that record no token, ranked by implied value</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span><h1>Token Launch Radar</h1></div>
+  <p class="sub">DeFi protocols that <strong>record no token</strong> in the sealed DefiLlama snapshot,
+  ranked by implied launch valuation. Recording no token is not a claim a protocol has none,
+  and this is not a prediction of if or when any launch happens.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or slug…">
+  <select id="cat"><option value="">All categories</option></select>
+  <select id="chain"><option value="">All chains</option></select>
+  <label class="chk"><input type="checkbox" id="watch"> Watchlist only (house $50M+ list)</label>
+  <select id="sort">
+    <option value="rank">Sort: rank</option>
+    <option value="implied">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: time recording no token</option>
+  </select>
+</section>
+<main>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+    <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <aside id="detail"><p class="hint">Select a protocol to see its value-model breakdown and farm plan.</p></aside>
+</main>
+<section class="model">
+  <h2>How the implied value is derived</h2>
+  <p><code>implied = TVL × category multiple × growth adjustment × longevity adjustment</code></p>
+  <ul>
+    <li><strong>Category multiple</strong> — median market-cap/TVL of protocols in the same category that
+    <em>do</em> record a token in the snapshot, shrunk toward the global median in log space with
+    weight n/(n+4) for n peers (clamped 0.05–6×), so one peer cannot dictate a wild multiple.
+    This anchors pre-token names to what the market actually pays for comparable TVL.</li>
+    <li><strong>Growth adjustment</strong> — <code>clamp(1 + 0.6 × change_7d/100, 0.70, 1.45)</code>:
+    fast-growing TVL earns a richer multiple, shrinking TVL is discounted.</li>
+    <li><strong>Longevity adjustment</strong> — <code>clamp(0.85 + 0.07 × age_years, 0.85, 1.30)</code>:
+    protocols tracked for years while recording no token have demonstrated staying power.</li>
+  </ul>
+  <p>Every number is computed from the snapshot at build time by <code>main.ts</code> — no hard-coded
+  ranking. Re-running the build on the same snapshot produces byte-identical output.</p>
+</section>
+<footer>Built from the sealed DefiLlama snapshot for the make.fun token-radar-01 bounty. Farm plans are
+general information, not financial advice; farming a protocol that records no token may return nothing.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body></html>
