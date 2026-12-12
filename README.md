@@ -1,6 +1,10 @@
 # Token Launch Radar
 
-Entry for the make.fun bounty `token-radar-01` ("Build the best token launch radar").
+[![make.fun bounty](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/haozetw-afk/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/haozetw-afk/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
+
+Entry for the [make.fun bounty](https://make.fun/bounty/token-radar-01) `token-radar-01` ("Build the best token launch radar").
 
 Ranks every DeFi protocol that **records no token** in the sealed DefiLlama
 snapshot (and is not a wrapped/staked/bridged product) by implied launch
